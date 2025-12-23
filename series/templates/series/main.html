@@ -1,0 +1,25 @@
+{% extends 'series/base.html' %}
+
+{% block content %}
+<div class="py-5 text-center">
+    <h1 class="mb-5">Выберите сезон</h1>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for season in seasons %}
+        <div class="col">
+            <a href="{% url 'season_detail' season.id %}" class="text-decoration-none">
+                <div class="card h-100 bg-transparent border-0">
+                    <img src="{{ season.poster.url }}" class="card-img-top rounded shadow" alt="{{ season.title }}" style="transition: 0.3s; filter: grayscale(50%);">
+                    <div class="card-body">
+                        <h4 class="text-white mt-2">{{ season.title }}</h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+</style>
+{% endblock %}

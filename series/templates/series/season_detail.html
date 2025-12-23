@@ -1,0 +1,28 @@
+{% extends 'series/base.html' %}
+
+{% block content %}
+<div class="py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'main_page' %}" class="text-danger">Главная</a></li>
+            <li class="breadcrumb-item active text-white">{{ season.title }}</li>
+        </ol>
+    </nav>
+
+    <h2 class="st-title mb-4">{{ season.title }}</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for episode in episodes %}
+        <div class="col">
+            <div class="card h-100 bg-dark text-white border-secondary">
+                <img src="{{ episode.thumbnail.url }}" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h6>Серия {{ episode.number }}</h6>
+                    <h5 class="card-title">{{ episode.title }}</h5>
+                    <a href="{% url 'episode_detail' episode.id %}" class="btn btn-danger btn-sm w-100">Смотреть</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'series/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-center flex-wrap gap-2 my-4">
+    <a href="{% url 'index' %}" class="btn {% if not current_season %}btn-danger{% else %}btn-outline-danger{% endif %}">
+        Все сезоны
+    </a>
+    {% for s in all_seasons %}
+    <a href="?season={{ s.number }}" class="btn {% if current_season == s.number|stringformat:'s' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+        {{ s.title }}
+    </a>
+    {% endfor %}
+</div>
+
+<div class="py-3">
+    {% for season in seasons %}
+        <div class="d-flex align-items-center mb-4 mt-4">
+            <h2 class="mb-0 me-3">{{ season.title }}</h2>
+            <div style="height: 2px; background: #333; flex-grow: 1;"></div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for episode in season.episodes.all %}
+            <div class="col">
+                <div class="card h-100">
+                    <a href="{% url 'episode_detail' episode.id %}" style="text-decoration: none;">
+                        {% if episode.thumbnail %}
+                            <img src="{{ episode.thumbnail.url }}" class="card-img-top" alt="{{ episode.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div style="height: 200px; background: #222; display: flex; align-items: center; justify-content: center; color: #666;">Нет фото</div>
+                        {% endif %}
+                    </a>
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">
+                                <a href="{% url 'episode_detail' episode.id %}" class="text-white text-decoration-none hover-red">{{ episode.title }}</a>
+                            </h5>
+                            <span class="season-badge">Эпизод {{ episode.number }}</span>
+                        </div>
+                        <p class="card-text text-secondary small">{{ episode.description|truncatewords:20 }}</p>
+                        
+                        <a href="{% url 'episode_detail' episode.id %}" class="btn btn-danger btn-sm w-100 mt-2">
+                            Смотреть
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <div class="text-center py-5 text-secondary">
+            <h3>Сезоны еще не добавлены</h3>
+        </div>
+    {% endfor %}
+</div>
+
+<style>
+    .hover-red:hover {
+        color: var(--st-red) !important;
+        transition: 0.3s;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'series/base.html' %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-9">
+           <div class="ratio ratio-16x9 shadow-lg mb-4 bg-black">
+    {% if episode.video_url %}
+        <iframe 
+            src="{{ episode.video_url }}" 
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    {% else %}
+        <div class="d-flex align-items-center justify-content-center text-secondary">Видео не добавлено</div>
+    {% endif %}
+</div>
+
+            <div class="d-flex justify-content-between mb-4">
+                {% if prev_episode %}
+                    <a href="{% url 'episode_detail' prev_episode.id %}" class="btn btn-outline-danger">← Пред. серия</a>
+                {% else %}
+                    <button class="btn btn-outline-secondary" disabled>← Пред. серия</button>
+                {% endif %}
+
+                <h4 class="text-white">Серия {{ episode.number }}</h4>
+
+                {% if next_episode %}
+                    <a href="{% url 'episode_detail' next_episode.id %}" class="btn btn-outline-danger">След. серия →</a>
+                {% else %}
+                    <button class="btn btn-outline-secondary" disabled>След. серия →</button>
+                {% endif %}
+            </div>
+
+            <div class="bg-dark p-4 rounded border border-secondary">
+                <h1 class="text-danger">{{ episode.title }}</h1>
+                <p class="lead text-secondary mt-3">{{ episode.description }}</p>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="sticky-top" style="top: 20px;">
+                <h5 class="text-white border-bottom border-danger pb-2">Все серии</h5>
+                <div class="accordion accordion-flush" id="seasonsAccordion">
+                    {% for s in all_seasons %}
+                    <div class="accordion-item bg-dark text-white border-secondary">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button bg-dark text-white {% if s != episode.season %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ s.id }}">
+                                {{ s.title }}
+                            </button>
+                        </h2>
+                        <div id="collapse{{ s.id }}" class="accordion-collapse collapse {% if s == episode.season %}show{% endif %}" data-bs-parent="#seasonsAccordion">
+                            <div class="accordion-body p-0">
+                                <div class="list-group list-group-flush">
+                                    {% for ep in s.episodes.all %}
+                                    <a href="{% url 'episode_detail' ep.id %}" class="list-group-item list-group-item-action bg-transparent {% if ep == episode %}text-danger fw-bold{% else %}text-secondary{% endif %} border-secondary small">
+                                        {{ ep.number }}. {{ ep.title }}
+                                    </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    .accordion-button:after { filter: invert(1); } /* Белая стрелочка */
+    .accordion-button:not(.collapsed) { color: var(--st-red); background-color: #111; }
+    .list-group-item:hover { background-color: #222 !important; color: #fff !important; }
+</style>
+{% endblock %}
